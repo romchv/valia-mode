@@ -1,0 +1,45 @@
+# Valia & Modestas: wedding website
+
+Next.js 16 (App Router) + Tailwind CSS v4 + Supabase. Built from the "Lemon Grove" design.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
+
+## Languages
+
+English, Spanish and Lithuanian, at `/en`, `/es` and `/lt`.
+
+- `/` redirects to the saved language (cookie `NEXT_LOCALE`), otherwise the browser's language, otherwise English (`src/proxy.ts`).
+- On the first visit a pop-up asks for the language (`src/components/LanguagePopup.tsx`). Once a language is chosen it doesn't show again (cookie `lang_chosen`).
+- The header has a language menu (`src/components/LanguageSwitcher.tsx`).
+- All text lives in `src/i18n/dictionaries/{en,es,lt}.ts`. TypeScript reports any key missing from a translation. `**bold**` marks bold words.
+- Facts that are the same in every language (venue, IBANs, playlist link, wedding time) are in `src/lib/content.ts`.
+- Italiana (heading font) has no Lithuanian letters, so Lithuanian headings use Bellefair. Names, logo and numbers stay in Italiana in every language (`font-names`).
+
+## RSVP and Supabase
+
+The RSVP form (design option A) posts to a server action (`src/app/[lang]/actions.ts`) that inserts a row into `public.rsvps`.
+
+1. Create a Supabase project.
+2. Run `supabase/migrations/0001_rsvps.sql` in the SQL editor.
+3. Copy `.env.example` to `.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (Project Settings → API keys → secret key). Set the same two variables on the host (e.g. Vercel).
+
+The table has Row Level Security on with no policies, so the public key can't read or write it. Only the server, with the secret key, inserts. Read the answers in the Supabase table editor.
+
+Until the variables are set, `npm run dev` prints each RSVP in the terminal instead of saving it. A production build shows the visitor an error, so nothing is lost silently.
+
+## Structure
+
+```
+src/app/[lang]/        layout (fonts, metadata), page, RSVP server action
+src/components/        nav, mobile menu, language pop-up and switcher
+src/components/sections/  one file per page section, in page order
+src/i18n/              locales, translation files
+src/assets/            photos and lemon illustrations
+supabase/migrations/   database schema
+```
