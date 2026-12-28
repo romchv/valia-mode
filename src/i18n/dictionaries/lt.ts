@@ -3,7 +3,7 @@ import type { Dictionary } from "../types";
 // Draft translation: to be reviewed by a native speaker.
 export const lt: Dictionary = {
   meta: {
-    title: "Valia ir Modestas · 2027 m. rugsėjo 19 d. · Atėnai",
+    title: "Valia & Mode · 2027 m. rugsėjo 19 d.",
     description:
       "Švęskite kartu su Valia ir Modestu jų vestuves 2027 m. rugsėjo 19 d. Ktima Aeithales, netoli Atėnų, Graikijoje.",
   },

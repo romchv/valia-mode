@@ -7,7 +7,7 @@ const italiana = Italiana({ weight: "400", subsets: ["latin"], variable: "--font
 const jost = Jost({ weight: ["300", "400", "500"], subsets: ["latin", "latin-ext"], variable: "--font-jost" });
 
 export const metadata: Metadata = {
-  title: "RSVPs · Valia & Modestas",
+  title: "RSVPs · Valia & Mode",
   robots: { index: false, follow: false },
 };
 

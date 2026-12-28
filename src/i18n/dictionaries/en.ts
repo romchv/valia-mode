@@ -2,7 +2,7 @@ import type { Dictionary } from "../types";
 
 export const en: Dictionary = {
   meta: {
-    title: "Valia & Modestas · 19 September 2027 · Athens",
+    title: "Valia & Mode · 19 September 2027",
     description:
       "Join Valia & Modestas for their wedding on 19 September 2027 at Ktima Aeithales, near Athens, Greece.",
   },

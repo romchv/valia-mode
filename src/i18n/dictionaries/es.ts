@@ -3,7 +3,7 @@ import type { Dictionary } from "../types";
 // Draft translation (Spain Spanish, "vosotros"): to be reviewed by a native speaker.
 export const es: Dictionary = {
   meta: {
-    title: "Valia & Modestas · 19 de septiembre de 2027 · Atenas",
+    title: "Valia & Mode · 19 de septiembre de 2027",
     description:
       "Celebra con Valia y Modestas su boda el 19 de septiembre de 2027 en Ktima Aeithales, cerca de Atenas (Grecia).",
   },
