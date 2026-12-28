@@ -21,6 +21,13 @@ const cormorant = Cormorant_Garamond({
 });
 const jost = Jost({ weight: ["300", "400", "500"], subsets: ["latin", "latin-ext"], variable: "--font-jost" });
 
+/** Public address, for the link-preview image. Vercel provides its production domain. */
+const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -32,6 +39,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!isLocale(lang)) return {};
   const dict = await getDictionary(lang);
   return {
+    metadataBase: new URL(siteUrl),
     title: dict.meta.title,
     description: dict.meta.description,
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },

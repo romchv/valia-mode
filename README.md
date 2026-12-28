@@ -21,6 +21,10 @@ English, Spanish and Lithuanian, at `/en`, `/es` and `/lt`.
 - Facts that are the same in every language (venue, IBANs, playlist link, wedding time) are in `src/lib/content.ts`.
 - Italiana (heading font) has no Lithuanian letters, so Lithuanian headings use Bellefair. Names, logo and numbers stay in Italiana in every language (`font-names`).
 
+## Link preview
+
+When the link is shared (WhatsApp, Messenger, email…), the preview shows an image made from the hero section, in the page's language (`src/app/[lang]/opengraph-image.tsx`, built once at build time). It uses the fonts in `src/assets/fonts`. On Vercel the image links use the production domain automatically; elsewhere set `SITE_URL`.
+
 ## RSVP and Supabase
 
 The RSVP form (design option A) posts to a server action (`src/app/[lang]/actions.ts`) that inserts a row into `public.rsvps`.
