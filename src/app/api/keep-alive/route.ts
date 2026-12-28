@@ -1,7 +1,7 @@
 import { getSupabase } from "@/lib/supabase-server";
 
 /**
- * Called once a day by a Vercel Cron Job (vercel.json). One small read keeps the
+ * Called once a day by the Vercel Schedule "keep-alive" (vercel.json). One small read keeps the
  * free Supabase project from being paused for inactivity.
  * Vercel sends "Authorization: Bearer <CRON_SECRET>"; anything else is refused.
  */

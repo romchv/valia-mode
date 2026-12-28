@@ -41,7 +41,7 @@ Until the variables are set, `npm run dev` prints each RSVP in the terminal inst
 
 ### Keeping Supabase awake
 
-Free Supabase projects pause after a week without activity. A Vercel Cron Job (`vercel.json`) calls `/api/keep-alive` every day at 09:00 UTC, which counts the RSVPs. Set `CRON_SECRET` (any long random string) on Vercel: Vercel sends it with the call, and the route refuses requests without it. Runs show under Project → Settings → Cron Jobs.
+Free Supabase projects pause after a week without activity. A Vercel Schedule named `keep-alive` (`vercel.json`) calls `/api/keep-alive` with GET every day around 09:00 UTC, which counts the RSVPs. Set `CRON_SECRET` (any long random string) on Vercel: Vercel sends it with the call, and the route refuses requests without it. Runs show under Observability → Schedules. Keep the schedule's name: renaming it deletes its history.
 
 ## Admin page
 
