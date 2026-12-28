@@ -52,7 +52,8 @@ export async function submitRsvp(_prev: RsvpState, form: FormData): Promise<Rsvp
     full_name: data.name,
     attending: data.attend === "yes",
     other_guests: data.guests || null,
-    dietary: data.diet || null,
+    // The dietary field is hidden for "no": drop anything typed before switching
+    dietary: data.attend === "yes" ? data.diet || null : null,
     locale: isLocale(locale) ? locale : null,
   };
 

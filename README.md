@@ -31,12 +31,21 @@ The RSVP form (design option A) posts to a server action (`src/app/[lang]/action
 
 The table has Row Level Security on with no policies, so the public key can't read or write it. Only the server, with the secret key, inserts. Read the answers in the Supabase table editor.
 
+Use the URL that ends in `.supabase.co`, without `/rest/v1/`: the library adds that itself.
+
 Until the variables are set, `npm run dev` prints each RSVP in the terminal instead of saving it. A production build shows the visitor an error, so nothing is lost silently.
+
+## Admin page
+
+`/admin` lists the RSVPs: totals, a filter by reply, a delete button per answer, and a CSV download (`/admin/rsvps.csv`) for Excel or Google Sheets. It's English only and hidden from search engines.
+
+It's protected by one shared password: set `ADMIN_PASSWORD` in `.env.local` and on the host. Signing in keeps you signed in for 30 days on that browser; changing the password signs everyone out.
 
 ## Structure
 
 ```
 src/app/[lang]/        layout (fonts, metadata), page, RSVP server action
+src/app/admin/         admin page, sign-in, delete, CSV download
 src/components/        nav, mobile menu, language pop-up and switcher
 src/components/sections/  one file per page section, in page order
 src/i18n/              locales, translation files

@@ -19,6 +19,9 @@ function preferredLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // The admin page is English only and has no language prefix
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return;
+
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
   if (hasLocale) return;
 

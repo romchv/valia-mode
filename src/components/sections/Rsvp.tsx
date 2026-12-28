@@ -94,7 +94,8 @@ export function Rsvp({ t, locale }: { t: Dictionary["rsvp"]; locale: Locale }) {
               <textarea name="guests" rows={3} defaultValue={err?.values.guests} className="field-input resize-y" />
             </label>
 
-            <label className="field-label">
+            {/* Not needed when declining. Hidden rather than removed, so the text comes back if they switch to yes */}
+            <label className="field-label" hidden={attend === "no"}>
               {t.dietLabel}
               <textarea name="diet" rows={2} defaultValue={err?.values.diet} className="field-input resize-y" />
             </label>
